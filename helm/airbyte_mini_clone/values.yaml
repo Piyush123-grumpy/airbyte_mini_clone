@@ -1,0 +1,29 @@
+controlPlane:
+  image: 
+    repository: piyushshk/airbyte-clone-image
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicas: 2
+
+workers:
+  retryLimit: 3
+  resources:
+    limits:
+      cpu: "2"
+      memory: "4Gi"
+
+serviceAccount:
+  create: true
+  name: "airbyte-mini-sa"
+
+service:
+  type: ClusterIP
+  port: 8000
+
+env:
+    LOG_LEVEL: "INFO"
+# redis:
+#   enabled: true
+
+# postgres:
+#   enabled: true
