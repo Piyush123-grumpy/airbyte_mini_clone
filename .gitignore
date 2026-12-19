@@ -24,7 +24,8 @@ wheels/
 .installed.cfg
 *.egg
 
-# Virtual environments
+# Python version file
+.python-version
 venv/
 env/
 ENV/
