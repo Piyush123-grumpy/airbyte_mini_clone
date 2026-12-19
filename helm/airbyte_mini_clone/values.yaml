@@ -1,6 +1,6 @@
 controlPlane:
   image: 
-    repository: piyushshk/airbyte-clone-image
+    repository: ghcr.io/piyush123-grumpy/airbyte-mini-clone-control-plane
     tag: latest
     pullPolicy: IfNotPresent
   replicas: 2
