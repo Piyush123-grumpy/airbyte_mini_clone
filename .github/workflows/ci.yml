@@ -29,10 +29,12 @@ jobs:
         fi
 
     - name: Run Ruff Lint
+      working-directory: control_plane
       run: |
         ruff check .
 
     - name: Run Pytest
+      working-directory: control_plane
       run: |
         pytest || echo "No tests found yet"
 
