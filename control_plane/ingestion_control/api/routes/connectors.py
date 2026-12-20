@@ -1,5 +1,7 @@
 from uuid import uuid4
 
+from fastapi import APIRouter, HTTPException
+
 from ingestion_control.domain.models.connector import (
     ConnectorSummary,
     MssqlConnectorCreate,
@@ -7,7 +9,6 @@ from ingestion_control.domain.models.connector import (
 from ingestion_control.domain.services.connector_service import (
     test_mssql_connection,
 )
-from fastapi import APIRouter, HTTPException
 
 router = APIRouter(prefix="/connectors", tags=["connectors"])
 
