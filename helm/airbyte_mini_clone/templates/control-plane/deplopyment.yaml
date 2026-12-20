@@ -26,7 +26,7 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
           command: ["uvicorn"]
           args:
-            - "ingestion_control.api.main:app"
+            - "main:app"
             - "--host"
             - "0.0.0.0"
             - "--port"
