@@ -1,6 +1,5 @@
 from uuid import uuid4
 
-import pyodbc as mssql_python
 from fastapi import APIRouter, HTTPException
 
 from ingestion_control.domain.models.connector import (
@@ -12,6 +11,11 @@ router = APIRouter(prefix="/connectors", tags=["connectors"])
 
 
 def _test_mssql_connection(payload: MssqlConnectorCreate) -> None:
+    try:
+        import pyodbc as mssql_python
+    except ImportError as err:
+        raise RuntimeError("pyodbc package is not installed.") from err
+
     conn_str = (
         f"SERVER={payload.host},{payload.port};"
         f"DATABASE={payload.database};"
