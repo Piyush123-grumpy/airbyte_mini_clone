@@ -1,10 +1,10 @@
 from uuid import uuid4
 
-from control_plane.ingestion_control.domain.models.connector import (
+from ingestion_control.domain.models.connector import (
     ConnectorSummary,
     MssqlConnectorCreate,
 )
-from control_plane.ingestion_control.domain.services.connector_service import (
+from ingestion_control.domain.services.connector_service import (
     test_mssql_connection,
 )
 from fastapi import APIRouter, HTTPException

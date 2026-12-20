@@ -1,4 +1,4 @@
-from control_plane.ingestion_control.domain.models.connector import MssqlConnectorCreate
+from ingestion_control.domain.models.connector import MssqlConnectorCreate
 
 
 def test_mssql_connection(payload: MssqlConnectorCreate) -> None:
